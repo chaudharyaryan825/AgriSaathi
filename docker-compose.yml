@@ -1,0 +1,61 @@
+# Production stack: MySQL + Spring Boot API + Caddy (serves the React app, proxies /api, gets HTTPS).
+# Usage: copy .env.example to .env, fill it in, then:  docker compose up -d --build
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: agrisaathi
+      MYSQL_USER: agrisaathi
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Kolkata
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:mysql://db:3306/agrisaathi?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: agrisaathi
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGIN: https://${SITE_ADDRESS}
+      DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY}
+      MANDI_SNAPSHOT_STATES: ${MANDI_SNAPSHOT_STATES:-Uttar Pradesh}
+      APP_DEMO_DATA: "false"
+      TZ: Asia/Kolkata
+    expose:
+      - "8081"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  dbdata:
+  caddy_data:
+  caddy_config:

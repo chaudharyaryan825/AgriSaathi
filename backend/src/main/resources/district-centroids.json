@@ -1,0 +1,557 @@
+{
+ "_source": "District HQ coordinates from GeoNames (geonames.org, CC BY 4.0) via the geonamescache package. Amethi, Ballia, Barabanki and Siddharthnagar are intentionally absent (not in that dataset) and fall back to online geocoding.",
+ "entries": [
+  {
+   "state": "Uttar Pradesh",
+   "district": "Agra",
+   "lat": 27.1833,
+   "lng": 78.0167,
+   "hq": "Agra"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Aligarh",
+   "lat": 27.8815,
+   "lng": 78.0746,
+   "hq": "Alīgarh"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ambedkar Nagar",
+   "lat": 26.4295,
+   "lng": 82.5343,
+   "hq": "Akbarpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Amroha",
+   "lat": 28.9031,
+   "lng": 78.4698,
+   "hq": "Amroha",
+   "aliases": [
+    "jyotibaphulenagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Auraiya",
+   "lat": 26.4652,
+   "lng": 79.5092,
+   "hq": "Auraiya"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ayodhya",
+   "lat": 26.7991,
+   "lng": 82.2047,
+   "hq": "Ayodhya",
+   "aliases": [
+    "faizabad"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Azamgarh",
+   "lat": 26.0683,
+   "lng": 83.1836,
+   "hq": "Azamgarh"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Baghpat",
+   "lat": 28.9448,
+   "lng": 77.2186,
+   "hq": "Bāghpat"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Bahraich",
+   "lat": 27.5743,
+   "lng": 81.5947,
+   "hq": "Bahraigh"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Balrampur",
+   "lat": 27.4295,
+   "lng": 82.1855,
+   "hq": "Balrāmpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Banda",
+   "lat": 25.4776,
+   "lng": 80.3349,
+   "hq": "Bānda"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Bareilly",
+   "lat": 28.3668,
+   "lng": 79.4317,
+   "hq": "Bareilly"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Basti",
+   "lat": 26.7882,
+   "lng": 82.7162,
+   "hq": "Bastī"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Bhadohi",
+   "lat": 25.3953,
+   "lng": 82.5703,
+   "hq": "Bhadohi",
+   "aliases": [
+    "santravidasnagar",
+    "santravidasnagarbhadohi"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Bijnor",
+   "lat": 29.373,
+   "lng": 78.1364,
+   "hq": "Bijnor"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Budaun",
+   "lat": 28.0381,
+   "lng": 79.1267,
+   "hq": "Budaun",
+   "aliases": [
+    "badaun"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Bulandshahr",
+   "lat": 28.4039,
+   "lng": 77.8577,
+   "hq": "Bulandshahr"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Chandauli",
+   "lat": 25.258,
+   "lng": 83.2682,
+   "hq": "Chandauli"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Chitrakoot",
+   "lat": 25.2147,
+   "lng": 80.9164,
+   "hq": "Chitrakoot Dham",
+   "aliases": [
+    "chitrakut"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Deoria",
+   "lat": 26.5017,
+   "lng": 83.7794,
+   "hq": "Deoria"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Etah",
+   "lat": 27.5588,
+   "lng": 78.6569,
+   "hq": "Etah"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Etawah",
+   "lat": 26.7762,
+   "lng": 79.0213,
+   "hq": "Etāwah"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Farrukhabad",
+   "lat": 27.3913,
+   "lng": 79.5793,
+   "hq": "Farrukhābād"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Fatehpur",
+   "lat": 25.9277,
+   "lng": 80.8127,
+   "hq": "Fatehpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Firozabad",
+   "lat": 27.1509,
+   "lng": 78.3978,
+   "hq": "Fīrozābād"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Gautam Buddha Nagar",
+   "lat": 28.58,
+   "lng": 77.33,
+   "hq": "Noida",
+   "aliases": [
+    "gautambudhnagar",
+    "gautambuddhanagar",
+    "noida"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ghaziabad",
+   "lat": 28.6654,
+   "lng": 77.4391,
+   "hq": "Ghāziābād"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ghazipur",
+   "lat": 25.5833,
+   "lng": 83.5853,
+   "hq": "Ghazīpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Gonda",
+   "lat": 27.1318,
+   "lng": 81.9533,
+   "hq": "Gondā City"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Gorakhpur",
+   "lat": 26.7663,
+   "lng": 83.3689,
+   "hq": "Gorakhpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Hamirpur",
+   "lat": 25.9553,
+   "lng": 80.1484,
+   "hq": "Hamīrpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Hapur",
+   "lat": 28.7298,
+   "lng": 77.7807,
+   "hq": "Hāpur",
+   "aliases": [
+    "panchsheelnagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Hardoi",
+   "lat": 27.3949,
+   "lng": 80.1316,
+   "hq": "Hardoī"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Hathras",
+   "lat": 27.5955,
+   "lng": 78.052,
+   "hq": "Hāthras",
+   "aliases": [
+    "mahamayanagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Jalaun",
+   "lat": 25.9902,
+   "lng": 79.4533,
+   "hq": "Orai"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Jaunpur",
+   "lat": 25.7536,
+   "lng": 82.6869,
+   "hq": "Jaunpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Jhansi",
+   "lat": 25.4589,
+   "lng": 78.5799,
+   "hq": "Jhānsi"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kannauj",
+   "lat": 27.0552,
+   "lng": 79.9188,
+   "hq": "Kannauj"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kanpur Dehat",
+   "lat": 26.3837,
+   "lng": 79.9495,
+   "hq": "Akbarpur",
+   "aliases": [
+    "ramabainagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kanpur Nagar",
+   "lat": 26.4652,
+   "lng": 80.3498,
+   "hq": "Kanpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kasganj",
+   "lat": 27.8088,
+   "lng": 78.6458,
+   "hq": "Kāsganj",
+   "aliases": [
+    "kanshiramnagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kaushambi",
+   "lat": 25.5305,
+   "lng": 81.3757,
+   "hq": "Manjhanpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Kushinagar",
+   "lat": 26.904,
+   "lng": 83.9809,
+   "hq": "Padrauna",
+   "aliases": [
+    "padrauna"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Lakhimpur Kheri",
+   "lat": 27.9482,
+   "lng": 80.7793,
+   "hq": "Lakhīmpur",
+   "aliases": [
+    "kheri"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Lalitpur",
+   "lat": 24.6901,
+   "lng": 78.4192,
+   "hq": "Lalitpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Lucknow",
+   "lat": 26.8393,
+   "lng": 80.9231,
+   "hq": "Lucknow"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Maharajganj",
+   "lat": 27.1446,
+   "lng": 83.5621,
+   "hq": "Mahārāganj",
+   "aliases": [
+    "mahrajganj"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mahoba",
+   "lat": 25.2905,
+   "lng": 79.8753,
+   "hq": "Mahobā"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mainpuri",
+   "lat": 27.2286,
+   "lng": 79.0288,
+   "hq": "Mainpuri"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mathura",
+   "lat": 27.5035,
+   "lng": 77.6722,
+   "hq": "Mathura"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mau",
+   "lat": 25.9417,
+   "lng": 83.5611,
+   "hq": "Mau"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Meerut",
+   "lat": 28.98,
+   "lng": 77.7064,
+   "hq": "Meerut"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mirzapur",
+   "lat": 25.1449,
+   "lng": 82.5653,
+   "hq": "Mirzāpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Moradabad",
+   "lat": 28.8389,
+   "lng": 78.7768,
+   "hq": "Morādābād"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Muzaffarnagar",
+   "lat": 29.4709,
+   "lng": 77.7033,
+   "hq": "Muzaffarnagar"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Pilibhit",
+   "lat": 28.6312,
+   "lng": 79.8044,
+   "hq": "Pīlibhīt"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Pratapgarh",
+   "lat": 25.9206,
+   "lng": 81.9963,
+   "hq": "Bela"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Prayagraj",
+   "lat": 25.4448,
+   "lng": 81.8432,
+   "hq": "Prayagraj",
+   "aliases": [
+    "allahabad"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Raebareli",
+   "lat": 26.2309,
+   "lng": 81.2331,
+   "hq": "Raebareli",
+   "aliases": [
+    "raibareli",
+    "raebareilly"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Rampur",
+   "lat": 28.8101,
+   "lng": 79.027,
+   "hq": "Rāmpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Saharanpur",
+   "lat": 29.9679,
+   "lng": 77.5452,
+   "hq": "Sahāranpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Sambhal",
+   "lat": 28.585,
+   "lng": 78.5696,
+   "hq": "Sambhal",
+   "aliases": [
+    "bhimnagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Sant Kabir Nagar",
+   "lat": 26.7727,
+   "lng": 83.0718,
+   "hq": "Khalīlābād"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Shahjahanpur",
+   "lat": 27.8817,
+   "lng": 79.9092,
+   "hq": "Shāhjānpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Shamli",
+   "lat": 29.4497,
+   "lng": 77.3096,
+   "hq": "Shāmli",
+   "aliases": [
+    "prabuddhanagar"
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Shravasti",
+   "lat": 27.7028,
+   "lng": 81.9343,
+   "hq": "Bhinga"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Sitapur",
+   "lat": 27.5619,
+   "lng": 80.6826,
+   "hq": "Sītāpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Sonbhadra",
+   "lat": 24.6886,
+   "lng": 83.0678,
+   "hq": "Robertsganj"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Sultanpur",
+   "lat": 26.2579,
+   "lng": 82.0727,
+   "hq": "Sultānpur"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Unnao",
+   "lat": 26.5471,
+   "lng": 80.4878,
+   "hq": "Unnāo"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "lat": 25.3167,
+   "lng": 83.0104,
+   "hq": "Varanasi"
+  }
+ ]
+}

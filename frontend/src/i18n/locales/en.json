@@ -1,0 +1,62 @@
+{
+  "app_name": "AgriSaathi",
+  "nav": {
+    "home": "Home",
+    "crops": "Crops",
+    "mandi": "Mandi",
+    "profile": "Profile"
+  },
+  "onboarding": {
+    "choose_language": "Choose your language",
+    "speak_instead": "Speak instead of type",
+    "name": "Name",
+    "location": "Location",
+    "auto_detect": "Auto-detect",
+    "land_size": "Land size (acres)",
+    "income_band": "Annual income range",
+    "past_crops": "Main crops grown before",
+    "continue": "Continue"
+  },
+  "dashboard": {
+    "sowing_alert": "Sowing window opens in {{days}} days",
+    "top_pick": "Top Crop Pick",
+    "nearest_mandi": "Nearest Mandi",
+    "quick_actions": "Quick actions",
+    "diversify_prompt": "Not growing a crop this season?",
+    "diversify_cta": "See alternative income options",
+    "ask_anything": "Ask AgriSaathi anything"
+  },
+  "crops": {
+    "title": "Recommended Crops",
+    "yield": "Yield",
+    "profit": "Est. profit",
+    "why": "Why",
+    "view_seeds": "View seed options",
+    "per_acre": "/acre"
+  },
+  "mandi": {
+    "title": "Mandi Prices",
+    "diversify_title": "Alternative Income",
+    "alert_me": "Alert me on price change",
+    "based_on_profile": "Based on your land & profile"
+  },
+  "seeds": {
+    "title": "Seed Advisor",
+    "find_vendor": "Find nearby vendor",
+    "certified": "Certified"
+  },
+  "profile": {
+    "title": "My Profile",
+    "edit": "Edit profile",
+    "language": "Language",
+    "land_size": "Land size",
+    "income_band": "Income band",
+    "past_crops": "Past crops"
+  },
+  "common": {
+    "loading": "Loading...",
+    "acres": "acres",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}

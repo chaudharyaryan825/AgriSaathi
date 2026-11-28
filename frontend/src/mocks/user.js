@@ -1,0 +1,16 @@
+export const mockUser = {
+  id: "u_1001",
+  name: "Ramesh Kumar",
+  phone: "+91 98xxxxxx21",
+  language: "hi",
+  location: { state: "Uttar Pradesh", district: "Bareilly", city: "Bareilly" },
+  landAcres: 2.0,
+  landAreaRaw: "2",
+  landUnit: "acre",
+  incomeBand: "1-3 LPA",
+  soilType: "Loamy",
+  waterLevel: "good",
+  irrigationSource: "Borewell",
+  pastCrops: ["Wheat", "Mustard"],
+  createdAt: "2026-06-01T00:00:00Z",
+};
