@@ -13,4 +13,6 @@ RUN useradd --system --uid 1001 app
 COPY --from=build /app/target/*.jar app.jar
 USER app
 EXPOSE 8081
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-jar", "app.jar"]
+# JAVA_OPTS can be overridden by the host (e.g. a 512 MB free instance needs a smaller heap).
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=70"
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

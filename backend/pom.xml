@@ -45,6 +45,12 @@
       <artifactId>mysql-connector-j</artifactId>
       <scope>runtime</scope>
     </dependency>
+    <!-- PostgreSQL too, for free hosted databases (Aiven / Render). The database is chosen by DB_URL. -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
 
     <!-- JWT -->
     <dependency>
