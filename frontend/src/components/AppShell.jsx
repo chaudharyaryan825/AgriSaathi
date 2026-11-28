@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Mic } from "lucide-react";
 import { useT } from "../i18n";
 import VoiceAssistant from "./VoiceAssistant";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import BottomNav from "./BottomNav";
@@ -27,6 +27,16 @@ export default function AppShell() {
   const failed = useRef(false);
 
   // Coming back to the tab: reload if the last attempt failed or the data is older than 30 minutes (no manual reload needed).
+  // Fetch every page's code in the background so switching pages never waits on the network.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      [() => import("../pages/Dashboard"), () => import("../pages/CropAdvisor"), () => import("../pages/MandiDiversification"),
+       () => import("../pages/SeedAdvisor"), () => import("../pages/Profile"), () => import("../pages/Schemes")]
+        .forEach((load) => load().catch(() => {}));
+    }, 1500);
+    return () => clearTimeout(id);
+  }, []);
+
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState !== "visible" || !locKey) return;
@@ -92,7 +102,9 @@ export default function AppShell() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Outlet context={{ weather, openAssistant: () => setAssistantOpen(true) }} />
+              <Suspense fallback={<div className="py-24 flex justify-center gap-1.5" role="status">{[0, 1, 2].map((i) => <span key={i} className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />)}</div>}>
+                <Outlet context={{ weather, openAssistant: () => setAssistantOpen(true) }} />
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

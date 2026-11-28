@@ -1,4 +1,16 @@
-import { lazy, Suspense } from "react";
+import { lazy as reactLazy, Suspense } from "react";
+
+/** lazy() that reloads the page once if a page's file is missing (the site was redeployed while open). */
+function lazy(load) {
+  return reactLazy(() => load().then((m) => { sessionStorage.removeItem("agrisaathi_chunk_reload"); return m; }).catch((err) => {
+    if (!sessionStorage.getItem("agrisaathi_chunk_reload")) {
+      sessionStorage.setItem("agrisaathi_chunk_reload", "1");
+      window.location.reload();
+      return new Promise(() => {});
+    }
+    throw err;
+  }));
+}
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { UserProvider, useUser } from "./context/UserContext";
 import AppShell from "./components/AppShell";

@@ -15,4 +15,4 @@ USER app
 EXPOSE 8081
 # JAVA_OPTS can be overridden by the host (e.g. a 512 MB free instance needs a smaller heap).
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=70"
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -Djava.net.preferIPv4Stack=true $JAVA_OPTS -jar app.jar"]

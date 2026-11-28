@@ -89,15 +89,16 @@ public class MandiServiceImpl implements MandiService {
     @Value("${app.mandi.resource-id:}")
     private String resourceId;
 
-    public MandiServiceImpl(MandiPriceRepository repository, MandiPriceHistoryRepository history, GeocodingService geo) {
+    public MandiServiceImpl(MandiPriceRepository repository, MandiPriceHistoryRepository history, GeocodingService geo,
+                            @Value("${app.mandi.base-url:https://api.data.gov.in/resource}") String baseUrl) {
         this.repository = repository;
         this.history = history;
         this.geo = geo;
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(4000);
-        factory.setReadTimeout(5000);
+        factory.setConnectTimeout(5000);
+        factory.setReadTimeout(10000);
         this.client = RestClient.builder()
-                .baseUrl("https://api.data.gov.in/resource")
+                .baseUrl(baseUrl)
                 .requestFactory(factory)
                 .build();
     }

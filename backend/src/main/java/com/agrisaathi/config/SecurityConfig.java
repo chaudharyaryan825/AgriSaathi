@@ -52,7 +52,7 @@ public class SecurityConfig {
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                    .requestMatchers("/api/auth/**", "/api/health", "/error").permitAll()
+                    .requestMatchers("/api/auth/**", "/api/health", "/api/health/outbound", "/error").permitAll()
                     .anyRequest().authenticated()
             )
             // Without these, Spring Security answers a missing/expired token with an empty 403.
