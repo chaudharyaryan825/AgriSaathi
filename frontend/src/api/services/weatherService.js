@@ -1,15 +1,52 @@
 import { apiClient, USE_MOCKS, mockDelay } from "../client";
 import { mockWeather, mockNotifications } from "../../mocks/weather";
 
+const WEATHER_CACHE_MS = 30 * 60 * 1000; // weather changes slowly; reuse a result for 30 minutes
+const cacheKey = (lat, lng) => `agrisaathi_weather_${Number(lat).toFixed(2)}_${Number(lng).toFixed(2)}`;
+
+function readCache(lat, lng) {
+  try {
+    const hit = JSON.parse(localStorage.getItem(cacheKey(lat, lng)));
+    if (hit && Date.now() - hit.savedAt < WEATHER_CACHE_MS && hit.data?.tempC != null) return hit.data;
+  } catch {
+    // storage unavailable or corrupt: just fetch again
+  }
+  return null;
+}
+
+function writeCache(lat, lng, data) {
+  try {
+    localStorage.setItem(cacheKey(lat, lng), JSON.stringify({ savedAt: Date.now(), data }));
+  } catch {
+    // storage full or blocked: caching is optional
+  }
+}
+
+/**
+ * Weather comes from Open-Meteo, which limits requests per IP address.
+ * The backend runs on a shared cloud IP that often hits that limit, while each
+ * visitor's own browser has its own IP. So: cache first, then the browser, and
+ * the backend only as a backup.
+ */
 export async function getWeather(lat, lng) {
   if (USE_MOCKS) return mockDelay(mockWeather);
+  const cached = readCache(lat, lng);
+  if (cached) return cached;
+
   try {
-    const { data } = await apiClient.get("/weather", { params: { lat, lng } });
-    if (data?.tempC != null) return data;
+    const data = await getWeatherDirect(lat, lng);
+    if (data?.tempC != null) {
+      writeCache(lat, lng, data);
+      return data;
+    }
   } catch {
-    // fall through: the server could not reach the weather service, so ask it from the browser
+    // fall through: the browser could not reach Open-Meteo, so try the server
   }
-  return getWeatherDirect(lat, lng);
+
+  const { data } = await apiClient.get("/weather", { params: { lat, lng } });
+  if (data?.tempC == null) throw new Error("Weather data is temporarily unavailable");
+  writeCache(lat, lng, data);
+  return data;
 }
 
 const CONDITION = (code) => {

@@ -12,6 +12,9 @@ import { getMandiPrices } from "../api/services/mandiService";
 import { useUser } from "../context/UserContext";
 import { useT } from "../i18n";
 
+/** "Red soil" -> "Red", so the templates below don't say "red soil soil". */
+const soilName = (s) => String(s || "").replace(/\s*(soil|मिट्टी)$/i, "");
+
 
 export default function CropAdvisor() {
   const { user } = useUser();
@@ -48,11 +51,11 @@ export default function CropAdvisor() {
         title={t("Your Top Crop Recommendations")}
         subtitle={zone ? (["Not specified", "I don't know", "Other"].includes(zone.soilType)
           ? t("Based on the {{season}} season, in {{zone}}", { season: td(zone.season), zone: td(zone.agroClimaticZone) })
-          : t("Based on your {{soil}} soil, {{season}} season, in {{zone}}", { soil: td(zone.soilType).toLowerCase(), season: td(zone.season), zone: td(zone.agroClimaticZone) })) : undefined}
+          : t("Based on your {{soil}} soil, {{season}} season, in {{zone}}", { soil: soilName(td(zone.soilType)).toLowerCase(), season: td(zone.season), zone: td(zone.agroClimaticZone) })) : undefined}
       >
         {zone && (
           <div className="mt-4 flex flex-wrap gap-2">
-            <Chip tone="clay" icon={Layers}>{t("{{soil}} soil", { soil: td(zone.soilType) })}</Chip>
+            <Chip tone="clay" icon={Layers}>{t("{{soil}} soil", { soil: soilName(td(zone.soilType)) })}</Chip>
             <Chip tone="lime" icon={CalendarDays}>{td(zone.season)}</Chip>
             <Chip tone="sage" icon={Globe2}>{td(zone.agroClimaticZone)}</Chip>
           </div>
