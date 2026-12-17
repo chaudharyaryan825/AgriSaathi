@@ -13,6 +13,8 @@ import { getMarketBoard } from "../api/services/boardService";
 import PlaceSearch from "../components/PlaceSearch";
 import PriceCard from "../components/PriceCard";
 import DiversifyCard from "../components/DiversifyCard";
+import FixedPriceCard from "../components/FixedPriceCard";
+import { fixedPriceFor } from "../data/fixedPrices";
 import PageHeader from "../components/PageHeader";
 import { Button, Notice, PillRow, Segmented } from "../components/ui";
 import FieldScene from "../components/art/FieldScene";
@@ -106,6 +108,7 @@ export default function MandiDiversification() {
   const maxNet = Math.max(1, ...withNet.map((p) => p.net));
 
   const areaName = place ? place.name : td(loc?.district);
+  const fixed = fixedPriceFor(crop, loc?.state); // sugarcane: sold to mills at a government price, not at mandis
   const title = activeTab === "mandi" ? t("mandi.title") : activeTab === "profit" ? t("Profit Simulator") : activeTab === "board" ? t("Today in my mandi") : t("mandi.diversify_title");
   const eyebrow = t(activeTab === "mandi" ? "Market prices" : activeTab === "profit" ? "Plan your season" : activeTab === "board" ? "Local market" : "Beyond the crop");
 
@@ -138,7 +141,9 @@ export default function MandiDiversification() {
             </div>
             <PillRow items={allCrops} value={crop} onChange={setCrop} format={td} />
 
-            {prices === null ? (
+            {fixed ? (
+              <FixedPriceCard crop={crop} state={loc?.state} fixed={fixed} />
+            ) : prices === null ? (
               Array.from({ length: 2 }).map((_, i) => <SkeletonCard key={i} />)
             ) : prices.length === 0 ? (
               <>

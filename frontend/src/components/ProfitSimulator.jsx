@@ -7,6 +7,7 @@ import PlaceSearch from "./PlaceSearch";
 import { Eyebrow, Notice, PillRow, inputCls } from "./ui";
 import useCropReference from "../lib/useCropReference";
 import { planningMsp } from "../data/msp";
+import { fixedPriceFor } from "../data/fixedPrices";
 import { useT } from "../i18n";
 
 const BEST_MAX_KM = 150;
@@ -32,6 +33,9 @@ export default function ProfitSimulator({ crops, crop, onCropChange, defaultAcre
     const live = rows.filter((p) => !(p.daysOld > 0) && String(p.source || "").startsWith("AGMARKNET"));
     const saved = rows.filter((p) => p.daysOld > 0);
     const out = [];
+    const fixed = fixedPriceFor(crop, state);
+    if (fixed) out.push({ id: "fixed", price: fixed.value, near: true, kind: "fixed",
+      label: fixed.isState ? t("{{state}} SAP, general variety (sugar mill price)", { state: td(state) }) : t("FRP, all India (sugar mill price)") });
     live.forEach((p) => out.push({ id: `m:${p.mandiName}`, price: p.priceQtl, near: p.distanceKm == null || p.distanceKm <= BEST_MAX_KM,
       label: `${p.mandiName}${p.distanceKm != null ? ` (~${p.distanceKm} ${t("km")})` : ""}, ${t("today")}`, kind: "live" }));
     saved.forEach((p) => out.push({ id: `s:${p.mandiName}`, price: p.priceQtl, near: true,
@@ -40,11 +44,11 @@ export default function ProfitSimulator({ crops, crop, onCropChange, defaultAcre
       label: t("{{state}} average today ({{n}} market(s))", { state: state ? td(state) : t("State"), n: stateAvg.markets }) });
     if (ref?.referencePriceQtl) out.push({ id: "ref", price: ref.referencePriceQtl, near: true, kind: "ref", label: t("App reference price (not a live price)") });
     return out;
-  }, [prices, stateAvg, state, ref, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [prices, stateAvg, state, ref, crop, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resolved = useMemo(() => {
     if (source === "auto") {
-      const pick = options.find((o) => o.kind === "live" && o.near) || options.find((o) => o.kind === "saved")
+      const pick = options.find((o) => o.kind === "fixed") || options.find((o) => o.kind === "live" && o.near) || options.find((o) => o.kind === "saved")
         || options.find((o) => o.kind === "state") || options.find((o) => o.kind === "ref");
       return pick || null;
     }

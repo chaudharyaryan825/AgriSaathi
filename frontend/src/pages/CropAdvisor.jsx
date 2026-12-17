@@ -11,6 +11,7 @@ import { getCropRecommendations, getZoneInfo } from "../api/services/cropService
 import { getMandiPrices } from "../api/services/mandiService";
 import { useUser } from "../context/UserContext";
 import { useT } from "../i18n";
+import { fixedPriceFor } from "../data/fixedPrices";
 
 /** "Red soil" -> "Red", so the templates below don't say "red soil soil". */
 const soilName = (s) => String(s || "").replace(/\s*(soil|मिट्टी)$/i, "");
@@ -76,6 +77,7 @@ export default function CropAdvisor() {
           <div className="grid lg:grid-cols-2 gap-4 sm:gap-5">
             {crops.map((crop, i) => {
               const mandi = mandiByCrop[crop.name];
+              const fp = fixedPriceFor(crop.name, user?.location?.state); // sugarcane: mill price, not a mandi quote
               const profitLow = Math.round((crop.profitInfo.profitPerAcre * 0.85) / 1000) * 1000;
               const profitHigh = Math.round((crop.profitInfo.profitPerAcre * 1.15) / 1000) * 1000;
               const featured = i === 0;
@@ -143,11 +145,23 @@ export default function CropAdvisor() {
                           </div>
                         </div>
                         <div className={`rounded-2xl p-3 ${dark ? "glass-dark" : "bg-slate-50 border border-slate-100"}`}>
-                          <p className={`text-[11px] flex items-center gap-1 ${label}`}><MapPin size={11} /> {t("dashboard.nearest_mandi")}</p>
-                          <p className={`text-sm font-bold mt-1 ${value}`}>
-                            {mandi ? (mandi.distanceKm != null ? `~${mandi.distanceKm} ${t("km")} · ${mandi.mandiName}` : mandi.mandiName) : mandiByCrop[crop.name] === null ? t("No quote today") : "…"}
-                          </p>
-                          {mandi?.priceQtl != null && <p className={`text-xs mt-1 ${dark ? "text-lime-300" : "text-emerald-700"} font-semibold`}>₹{Math.round(mandi.priceQtl).toLocaleString("en-IN")}/{t("qtl")}</p>}
+                          {fp ? (
+                            <>
+                              <p className={`text-[11px] flex items-center gap-1 ${label}`}><MapPin size={11} /> {t("Sold to sugar mill")}</p>
+                              <p className={`text-sm font-bold mt-1 ${value}`}>₹{fp.value.toLocaleString("en-IN")}/{t("qtl")}</p>
+                              <p className={`text-xs mt-1 ${dark ? "text-lime-300" : "text-emerald-700"} font-semibold`}>
+                                {fp.isState ? t("{{state}} SAP, general variety", { state: td(user.location.state) }) : t("FRP, all India")}
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p className={`text-[11px] flex items-center gap-1 ${label}`}><MapPin size={11} /> {t("dashboard.nearest_mandi")}</p>
+                              <p className={`text-sm font-bold mt-1 ${value}`}>
+                                {mandi ? (mandi.distanceKm != null ? `~${mandi.distanceKm} ${t("km")} · ${mandi.mandiName}` : mandi.mandiName) : mandiByCrop[crop.name] === null ? t("No quote today") : "…"}
+                              </p>
+                              {mandi?.priceQtl != null && <p className={`text-xs mt-1 ${dark ? "text-lime-300" : "text-emerald-700"} font-semibold`}>₹{Math.round(mandi.priceQtl).toLocaleString("en-IN")}/{t("qtl")}</p>}
+                            </>
+                          )}
                         </div>
                       </div>
 
