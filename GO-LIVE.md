@@ -1,182 +1,208 @@
-# Making AgriSaathi live (step by step)
+# AgriSaathi: live deployment guide
 
-End result: `https://<something>` that anyone can open on a phone, running the React app, the
-Spring Boot API and MySQL on one Linux server with automatic HTTPS. Everything is described in
-`docker-compose.yml`, so the server only needs Docker.
+Live website: https://agrisaathi-six.vercel.app
+API health check: https://agrisaathi-api.onrender.com/api/health
+Code: https://github.com/chaudharyaryan825/AgriSaathi
 
-Time: about 1.5 to 2 hours the first time. Cost: ₹0 on Oracle's free tier (a card is needed for verification).
+Everything runs on free plans.
+
+| Part | Host | Built from |
+|---|---|---|
+| Website (React) | Vercel | `frontend/` |
+| Mandi price relay | Vercel function, Mumbai region | `frontend/api/datagov.js` |
+| API (Spring Boot, Java 21) | Render, free web service | `backend/Dockerfile` |
+| Database (PostgreSQL) | Aiven, free plan | tables are created by the API on first start |
 
 ```
-Phone / browser ──https──> Caddy (web container: React files + HTTPS certificate)
-                              └── /api/* ──> Spring Boot (api container) ──> MySQL (db container)
+Browser ──> Vercel (website)
+   ├──────> Render (API) ──> Aiven (PostgreSQL)
+   │            └──> Vercel relay (Mumbai) ──> data.gov.in (mandi prices)
+   └──────> Open-Meteo (weather; the API is only the backup)
 ```
+
+Why there is a relay: data.gov.in refuses connections from many servers outside India, including
+Render. The API therefore asks the relay, which runs in Mumbai (`"regions": ["bom1"]` in `vercel.json`).
+
+Locally the app uses MySQL. The database is chosen by `DB_URL`, so the same code runs on both.
 
 ---
 
-## Step 0. Check it works on your laptop first
+## Updating the live site
+
+```
+git add .
+git status        # no .env file may be in this list
+git commit -m "What changed"
+git push
+```
+
+If auto-deploy is on, Render and Vercel both rebuild after a push to `main`. Check in each dashboard
+that the latest deployment shows your newest commit. If not, start a deploy by hand from there.
+
+---
+
+## Setting it up from scratch
+
+### Step 1. Test on the laptop
 
 ```
 cd backend
 mvn test
 ```
-All tests must pass. If one fails, fix that before going further; a server will not fix it.
-Then run the app locally the usual way (`run-backend.bat`, `run-frontend.bat`) and click through
-sign-up, onboarding, every page and logout once.
 
-## Step 1. Put the code on GitHub (private repo)
+It must end with `BUILD SUCCESS`. Then run `run-backend.bat` and `run-frontend.bat` and click through
+every page once.
 
-On github.com create a **private** repository named `AgriSaathi` (no README). Then in the `AgriSaathi` folder:
+### Step 2. Get a data.gov.in API key
+
+Sign up at data.gov.in and generate a key from your account page. Without it the app works, but
+shows no live mandi prices.
+
+### Step 3. Database on Aiven
+
+1. Create a **PostgreSQL** service on the **Free** plan.
+2. Wait until it is running, then note the host, port, database name, user and password.
+3. Build `DB_URL` from them. It must start with `jdbc:postgresql://` and must not contain the user or password:
 
 ```
-git init
-git add .
-git status                 # .env files must NOT be in this list
-git commit -m "AgriSaathi"
-git branch -M main
-git remote add origin https://github.com/aradhya-choudhary/AgriSaathi.git
-git push -u origin main
-```
-`.gitignore` already excludes `.env`, `node_modules`, `target` and `dist`. Never commit an API key or password.
-
-## Step 2. Get a data.gov.in API key
-
-Sign up at data.gov.in, open "My Account", generate an API key. Without it the app still works,
-but there are no live mandi prices.
-
-## Step 3. Create the free server (Oracle Cloud Always Free)
-
-1. Create an Oracle Cloud account. Pick home region **India West (Mumbai)** or **India South (Hyderabad)**:
-   the home region cannot be changed later, and free VMs can only be made there.
-2. Compute → Instances → Create instance:
-   - Image: **Canonical Ubuntu 24.04**
-   - Shape: **Ampere → VM.Standard.A1.Flex**, **2 OCPU, 12 GB memory** (the Always Free maximum since mid-2026; asking for more makes it a paid VM)
-   - Networking: keep "Assign a public IPv4 address" on
-   - SSH keys: "Generate a key pair for me" → **download the private key** (you cannot download it later)
-3. "Out of capacity" error is common for free VMs. Try another availability domain, try 1 OCPU / 6 GB, or retry later. It is not your mistake.
-4. Note the **Public IP** shown on the instance page (example below: `203.0.113.7`).
-
-Open the web ports, in **two** places (both are needed):
-
-- **Oracle network:** instance page → Subnet → Security List → Add Ingress Rules:
-  source `0.0.0.0/0`, TCP, destination port `80`; add another for `443`.
-- **The VM's own firewall:** done in step 4 below.
-
-If Oracle refuses you entirely, any paid VPS with Ubuntu 24.04 and **at least 2 GB RAM** works with
-the same steps (the login user may be `root` instead of `ubuntu`).
-
-## Step 4. Log in to the server and install Docker
-
-From Windows PowerShell (the key file is the one you downloaded):
-```
-ssh -i C:\Users\YOU\Downloads\ssh-key.key ubuntu@203.0.113.7
-```
-If Windows says the key's permissions are too open:
-```
-icacls C:\Users\YOU\Downloads\ssh-key.key /inheritance:r /grant:r "$($env:USERNAME):(R)"
+jdbc:postgresql://HOST:PORT/DATABASE?sslmode=require
 ```
 
-On the server:
-```bash
-# open ports 80 and 443 in Oracle's Ubuntu firewall
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
-sudo netfilter-persistent save
+Do not paste Aiven's own `postgres://user:password@...` address into `DB_URL`; Spring Boot cannot use it.
 
-# Docker + compose
-curl -fsSL https://get.docker.com | sudo sh
-sudo usermod -aG docker ubuntu
-exit
-```
-Log in again (so the docker group applies) and check: `docker compose version`.
+### Step 4. API on Render
 
-## Step 5. Get the code onto the server
+Create a **Web Service** from the GitHub repository:
 
-```bash
-sudo mkdir -p /opt/agrisaathi && sudo chown ubuntu:ubuntu /opt/agrisaathi
-git clone https://github.com/aradhya-choudhary/AgriSaathi.git /opt/agrisaathi
-cd /opt/agrisaathi
-```
-For a private repo, GitHub asks for a username and password: the password is a **personal access
-token** (GitHub → Settings → Developer settings → Fine-grained tokens, read-only access to this one repo).
-
-## Step 6. Fill in the settings
-
-```bash
-cp .env.example .env
-openssl rand -base64 48     # copy into JWT_SECRET
-openssl rand -base64 24     # copy into DB_PASSWORD
-openssl rand -base64 24     # copy into DB_ROOT_PASSWORD
-nano .env
-```
-| Setting | What to put |
+| Setting | Value |
 |---|---|
-| `SITE_ADDRESS` | No domain yet: `203.0.113.7.sslip.io` (your IP + `.sslip.io`). With a domain: `agrisaathi.yourdomain.in` |
-| `JWT_SECRET`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | the three random values above |
-| `DATA_GOV_IN_API_KEY` | your key from step 2 |
-| `CONTACT_EMAIL` | an email you read (shown on the privacy page) |
+| Branch | `main` |
+| Root Directory | `backend` |
+| Language / Runtime | Docker |
+| Instance type | Free |
+| Health check path | `/api/health` |
 
-Save with Ctrl+O, Enter, Ctrl+X. Never share this file.
+Environment variables:
 
-## Step 7. Start it
+| Name | Value |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | `prod` |
+| `PORT` | `8081` (the port the API listens on) |
+| `DB_URL` | from step 3 |
+| `DB_USERNAME` | Aiven user |
+| `DB_PASSWORD` | Aiven password |
+| `JWT_SECRET` | random text, at least 48 characters (command below) |
+| `APP_DEMO_DATA` | `false` |
+| `CORS_ORIGIN` | the website address, e.g. `https://agrisaathi-six.vercel.app` |
+| `DATA_GOV_IN_API_KEY` | from step 2 |
+| `DATA_GOV_IN_BASE_URL` | website address + `/api/datagov`, e.g. `https://agrisaathi-six.vercel.app/api/datagov` |
 
-```bash
-docker compose up -d --build
-docker compose logs -f api
-```
-The first build takes 10 to 15 minutes. Wait for `Started AgriSaathiApplication`, then press Ctrl+C
-(the app keeps running). The API refuses to start if a secret is weak; the log says which one.
+Optional: `DB_POOL_SIZE` (default 5), `MANDI_SNAPSHOT_STATES` (default `Uttar Pradesh`), and
+`JAVA_OPTS` (default `-XX:MaxRAMPercentage=70`; use a lower number if Render reports out of memory).
 
-## Step 8. Check it
+`CORS_ORIGIN` is one exact address: `https://`, no slash at the end.
 
-1. `https://203.0.113.7.sslip.io/api/health` shows `"status":"UP"`.
-2. Open `https://203.0.113.7.sslip.io` on your phone **on mobile data** (not your Wi-Fi), sign up, finish onboarding, open every page.
-3. `docker compose logs api | grep -i mandi` shows `Mandi API fetched ...` lines (live prices work).
+To make a `JWT_SECRET` in Windows PowerShell:
 
-There is no demo login in production (that is on purpose). Create a real account.
-
-## Step 9. Backups (same day)
-
-```bash
-mkdir -p /opt/agrisaathi/backups
-chmod +x /opt/agrisaathi/deploy/backup.sh
-crontab -e
-# add this line: backup every night at 2:30
-30 2 * * * /opt/agrisaathi/deploy/backup.sh >> /opt/agrisaathi/backups/backup.log 2>&1
-```
-Run `deploy/backup.sh` once by hand and check a `.sql.gz` file appears in `backups/`.
-Copy backups to your laptop now and then (`scp -i KEY ubuntu@IP:/opt/agrisaathi/backups/* .`):
-Oracle can reclaim free VMs, and a backup that lives only on the same VM is lost with it.
-
-## Updating after you change code
-
-On your laptop: commit and `git push`. On the server:
-```bash
-cd /opt/agrisaathi && git pull && docker compose up -d --build
+```powershell
+$b = New-Object byte[] 48
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+[Convert]::ToBase64String($b)
 ```
 
-## Using a real domain later
+With the `prod` profile the API refuses to start if `JWT_SECRET` is weak, `DB_PASSWORD` is shorter
+than 12 characters, or `APP_DEMO_DATA` is not `false`. The log says which one.
 
-Buy a domain (any registrar). Add a DNS **A record** `agrisaathi` → your server IP. Wait 10 minutes, set
-`SITE_ADDRESS=agrisaathi.yourdomain.in` in `.env`, then `docker compose up -d`. HTTPS is automatic.
+Wait for `Started AgriSaathiApplication` in the Render log.
+
+### Step 5. Website on Vercel
+
+Import the same GitHub repository:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+
+Environment variables:
+
+| Name | Value |
+|---|---|
+| `VITE_API_BASE_URL` | API address + `/api`, e.g. `https://agrisaathi-api.onrender.com/api` |
+| `VITE_USE_MOCKS` | `false` (if this is missing, the site shows sample data) |
+| `VITE_CONTACT_EMAIL` | email shown on the privacy page |
+
+These are built into the website, so **redeploy after changing one**. Never put a secret in a `VITE_`
+variable: anyone can read it in the browser.
+
+### Step 6. Connect the two
+
+If Vercel gave a different address than the one used in step 4, correct `CORS_ORIGIN` and
+`DATA_GOV_IN_BASE_URL` on Render and let it redeploy.
+
+### Step 7. Check it
+
+1. `/api/health` on the API address shows `"status":"UP"`.
+2. `/api/health/outbound` shows which outside services the API can reach. The line
+   `mandi (data.gov.in direct)` may fail on Render; that is why the relay exists. For
+   `mandi (configured base url)`, a 401 or 403 is fine here: this test sends no API key, so it
+   only shows that the relay answers.
+3. Open the website on a phone using mobile data. Sign up, finish onboarding and open every page.
+4. Refresh the browser on an inner page. It must not show a 404.
+5. The Render log shows `Mandi API fetched ... rows`.
+
+There is no demo login on the live site. Create a real account.
+
+---
+
+## Before a viva or demo
+
+- **At least 5 minutes before:** open the website and log in. Render's free plan sleeps after 15 minutes without
+  traffic, and the first request then takes about a minute or more.
+- **The day before:** check in Aiven that the database is running. Aiven can power off a free database
+  that is not being used; it emails first, and you can power it on again.
+- Logging in is the real test. `/api/health` does not touch the database, so it can say `UP` while the
+  database is off.
+- **Backup plan:** on the laptop, start `run-backend.bat`, wait for `Started AgriSaathiApplication`,
+  then run `run-demo.bat` for a temporary public link.
+
+## Known limits of free hosting
+
+- Mandi prices are saved when the API starts and at 7 pm and 11 pm. If the API is asleep at those times
+  and nobody opens the site that day, that day is missing from the 10-day price trend.
+- The first page after a quiet period is slow. This is the host waking up, not a bug.
+
+## Backup
+
+Keep a private copy (never in GitHub) of every environment variable on Render and Vercel.
+
+To copy the database, install the PostgreSQL client tools and use Aiven's own service address:
+
+```
+pg_dump "postgres://USER:PASSWORD@HOST:PORT/DATABASE?sslmode=require" -f agrisaathi-backup.sql
+```
+
+The backup holds users' personal data. Do not upload it anywhere public.
 
 ## When something goes wrong
 
-| Symptom | Cause / fix |
+| Symptom | Likely cause and fix |
 |---|---|
-| Site does not open at all | Ports 80/443 not open in **both** places (Oracle security list and the iptables commands in step 4) |
-| Browser says certificate error | Ports were closed when Caddy started. Open them, then `docker compose restart web` |
-| `api` keeps restarting | `docker compose logs api`: usually a weak `JWT_SECRET`/`DB_PASSWORD` or a typo in `.env` |
-| "Cannot reach AgriSaathi" screen | API is down or restarting: `docker compose ps`, then the API logs |
-| No mandi prices | `DATA_GOV_IN_API_KEY` missing/wrong, or the government feed has no data for that district today |
-| Build fails with "killed" | Not enough memory: use at least 2 GB RAM (the Oracle 12 GB VM is plenty) |
+| First load is very slow | Render was asleep. Wait about a minute and try again |
+| "Cannot reach the AgriSaathi server" | API asleep or down, wrong `VITE_API_BASE_URL`, or `CORS_ORIGIN` does not match the website address exactly |
+| Health says `UP` but login fails with a server error | Database is powered off. Start it in Aiven |
+| Render log says `Refusing to start` | Weak `JWT_SECRET`, short `DB_PASSWORD`, or `APP_DEMO_DATA` not `false` |
+| Render log has a database connection error | Aiven is off, or `DB_URL` does not start with `jdbc:postgresql://` |
+| Render does not detect a port | Set `PORT` to `8081` |
+| Render reports out of memory | Set `JAVA_OPTS` to `-XX:MaxRAMPercentage=50` |
+| No mandi prices | Check `DATA_GOV_IN_API_KEY` and `DATA_GOV_IN_BASE_URL`; the government feed may also have no data for that district today |
+| Site shows sample data | `VITE_USE_MOCKS` is not `false`. Fix it and redeploy on Vercel |
+| 404 when refreshing a page | `frontend/vercel.json` is missing, or Vercel's Root Directory is not `frontend` |
 
-Useful commands: `docker compose ps`, `docker compose logs --tail=200 api`, `docker compose restart api`.
+## Running on your own Linux server instead
 
-## Before telling farmers about it
-
-- [ ] `CONTACT_EMAIL` set; privacy page reviewed
-- [ ] A backup exists and you restored it once:
-      `gunzip -c backups/FILE.sql.gz | docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" agrisaathi'`
-- [ ] A free uptime checker (e.g. UptimeRobot) watches `/api/health` and emails you
-- [ ] Open-Meteo's free weather API is for non-commercial use; check their terms before charging money or showing ads
-- [ ] 3 real farmers used it while you watched
+`docker-compose.yml` runs the website, API and **MySQL** on one server with automatic HTTPS. It is not
+used by the current live site. Copy `.env.example` to `.env`, fill it in, open ports 80 and 443, then run
+`docker compose up -d --build`. `deploy/backup.sh` is for this setup only.
