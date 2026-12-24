@@ -4,6 +4,8 @@ A farm decision app for small farmers in western Uttar Pradesh. You enter your l
 
 The idea came from farmland in the Bareilly region, where most decisions about what to sow are made on habit and word of mouth rather than on soil, water or current prices.
 
+Live site: https://agrisaathi-six.vercel.app (the first load can take about a minute while the free server wakes up)
+
 MCA major project (CA301P), KIET Group of Institutions.
 
 ## What it does
@@ -24,9 +26,9 @@ MCA major project (CA301P), KIET Group of Institutions.
 | --- | --- |
 | Frontend | React 19, Vite, Tailwind CSS, i18next, Recharts |
 | Backend | Spring Boot 3 (Java 21), Spring Security with JWT, JPA |
-| Database | MySQL 8 |
+| Database | MySQL 8 locally, PostgreSQL on the live site |
 | Data | AGMARKNET via data.gov.in, Open-Meteo (weather), GeoNames (district coordinates) |
-| Deployment | Docker Compose with Caddy for HTTPS |
+| Deployment | Vercel (website), Render (API), Aiven (database) |
 
 ## Running it locally
 
@@ -41,7 +43,7 @@ To run the backend tests: `cd backend` then `mvn test`.
 
 ## Deploying
 
-[GO-LIVE.md](GO-LIVE.md) has the steps for running it on a single Linux server with Docker (Oracle Cloud's free tier works). For a quick temporary link from your own laptop, run `run-backend.bat` and then `run-demo.bat`, which opens a Cloudflare tunnel.
+The website runs on Vercel, the API on Render and the database on Aiven, all on free plans. [GO-LIVE.md](GO-LIVE.md) has the full steps and settings. For a quick temporary link from your own laptop, run `run-backend.bat` and then `run-demo.bat`, which opens a Cloudflare tunnel.
 
 ## Folder layout
 
@@ -59,4 +61,3 @@ API endpoints are listed in [backend/API_CONTRACT.md](backend/API_CONTRACT.md).
 - Mandi prices are what markets report to AGMARKNET, not guaranteed sale prices. Profit figures are estimates for planning.
 - MSP values and scheme details are as announced up to October 2026 and need updating when the government revises them.
 - The voice assistant needs Chrome, Edge or Safari, and the microphone only works on an https link.
-
