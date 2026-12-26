@@ -54,7 +54,7 @@ export default function PlaceSearch({ state, districts = NO_DISTRICTS, value, on
               district: match, reportedDistrict: ascii(adminDistrict), tehsil: ascii(r.admin3),
             };
           })
-          .filter((r) => !extra.some((p) => p.name === r.name && p.state === r.state && fold(p.district) === fold(r.reportedDistrict)))
+          .filter((r) => !extra.some((p) => [p.name, ...(p.aliases || [])].includes(r.name) && p.state === r.state && fold(p.district) === fold(r.reportedDistrict)))
           .filter((r) => { const k = `${r.name}|${r.reportedDistrict}|${r.tehsil}`; if (seen.has(k)) return false; seen.add(k); return true; });
         const found = [...extra, ...fromApi];
         setResults(found);

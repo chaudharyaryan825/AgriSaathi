@@ -1,4 +1,4 @@
-export const STATES = ["Uttar Pradesh", "Rajasthan", "Punjab", "Haryana", "Madhya Pradesh"];
+export const STATES = ["Uttar Pradesh", "Rajasthan", "Punjab", "Haryana", "Madhya Pradesh", "Bihar"];
 
 export const DISTRICTS_BY_STATE = {
   "Uttar Pradesh": [
@@ -15,6 +15,7 @@ export const DISTRICTS_BY_STATE = {
   Punjab: ["Amritsar", "Bathinda", "Jalandhar", "Ludhiana", "Patiala", "Sangrur"],
   Haryana: ["Ambala", "Hisar", "Karnal", "Kurukshetra", "Panipat", "Rohtak", "Sirsa"],
   "Madhya Pradesh": ["Bhopal", "Indore", "Sehore", "Ujjain"],
+  Bihar: ["Darbhanga"],
 };
 
 export const INCOME_BANDS = ["<1 LPA", "1-3 LPA", "3-5 LPA", "5+ LPA"];

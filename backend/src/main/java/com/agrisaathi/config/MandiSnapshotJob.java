@@ -21,7 +21,7 @@ public class MandiSnapshotJob {
 
     private final MandiService mandi;
 
-    @Value("${app.mandi.snapshot-states:Uttar Pradesh}")
+    @Value("${app.mandi.snapshot-states:Uttar Pradesh,Bihar}")
     private String states;
 
     public MandiSnapshotJob(MandiService mandi) {

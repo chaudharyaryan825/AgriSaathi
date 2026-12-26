@@ -97,7 +97,7 @@ Environment variables:
 | `DATA_GOV_IN_API_KEY` | from step 2 |
 | `DATA_GOV_IN_BASE_URL` | website address + `/api/datagov`, e.g. `https://agrisaathi-six.vercel.app/api/datagov` |
 
-Optional: `DB_POOL_SIZE` (default 5), `MANDI_SNAPSHOT_STATES` (default `Uttar Pradesh`), and
+Optional: `DB_POOL_SIZE` (default 5), `MANDI_SNAPSHOT_STATES` (default `Uttar Pradesh,Bihar`), and
 `JAVA_OPTS` (default `-XX:MaxRAMPercentage=70`; use a lower number if Render reports out of memory).
 
 `CORS_ORIGIN` is one exact address: `https://`, no slash at the end.

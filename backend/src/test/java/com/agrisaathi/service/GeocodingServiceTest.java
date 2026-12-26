@@ -22,6 +22,13 @@ class GeocodingServiceTest {
     }
 
     @Test
+    void madhubaniIsTheNearestOtherDistrictToLehara() {
+        var near = service().nearestDistricts("Bihar", new double[]{26.1515, 86.1034}, "Darbhanga", 2);
+        assertEquals("Madhubani", near.get(0).getKey());
+        assertEquals(23, near.get(0).getValue(), 1);
+    }
+
+    @Test
     void aliasesAndCaseAreHandled() {
         assertTrue(service().locate("ALLAHABAD", "uttar pradesh").isPresent());
         assertTrue(service().locate("Kheri", "Uttar Pradesh").isPresent());

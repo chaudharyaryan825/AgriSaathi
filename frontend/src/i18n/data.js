@@ -38,7 +38,7 @@ const DISTRICT_HI = {
   Ajmer: "अजमेर", Alwar: "अलवर", Bharatpur: "भरतपुर", Bikaner: "बीकानेर", Jaipur: "जयपुर", Jodhpur: "जोधपुर", Kota: "कोटा", "Sri Ganganagar": "श्री गंगानगर",
   Udaipur: "उदयपुर", Amritsar: "अमृतसर", Bathinda: "बठिंडा", Jalandhar: "जालंधर", Ludhiana: "लुधियाना", Patiala: "पटियाला", Sangrur: "संगरूर",
   Ambala: "अंबाला", Hisar: "हिसार", Karnal: "करनाल", Kurukshetra: "कुरुक्षेत्र", Panipat: "पानीपत", Rohtak: "रोहतक", Sirsa: "सिरसा",
-  Bhopal: "भोपाल", Indore: "इंदौर", Sehore: "सीहोर", Ujjain: "उज्जैन", "New Delhi": "नई दिल्ली",
+  Bhopal: "भोपाल", Indore: "इंदौर", Sehore: "सीहोर", Ujjain: "उज्जैन", Darbhanga: "दरभंगा", Madhubani: "मधुबनी", Samastipur: "समस्तीपुर", "New Delhi": "नई दिल्ली",
 };
 
 /** AGMARKNET commodity names seen on the market board (the feed's own spelling). */
@@ -94,7 +94,7 @@ export const DATA_HI = {
   "Additional Option": "और विकल्प", "top crop": "मुख्य फसल",
   STRONG: "बहुत उपयुक्त", POSSIBLE: "संभव", WEAK: "कम उपयुक्त", indicative: "अनुमानित",
   // agro-climatic zones
-  "Upper Gangetic Plains": "ऊपरी गंगा का मैदान", "Trans-Gangetic Plains": "पार-गंगा का मैदान", "Thar / Arid Zone": "थार / शुष्क क्षेत्र",
+  "Upper Gangetic Plains": "ऊपरी गंगा का मैदान", "Middle Gangetic Plains": "मध्य गंगा का मैदान", "Trans-Gangetic Plains": "पार-गंगा का मैदान", "Thar / Arid Zone": "थार / शुष्क क्षेत्र",
   "Central Plateau": "मध्य पठार", "General Agro-Climatic Zone": "सामान्य कृषि-जलवायु क्षेत्र",
   // weather conditions
   "Clear sky": "आसमान साफ़", "Partly cloudy": "आंशिक बादल", Fog: "कोहरा", "Drizzle / rain": "बूंदाबांदी / बारिश", Snow: "बर्फ़",

@@ -32,7 +32,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       CORS_ORIGIN: https://${SITE_ADDRESS}
       DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY}
-      MANDI_SNAPSHOT_STATES: ${MANDI_SNAPSHOT_STATES:-Uttar Pradesh}
+      MANDI_SNAPSHOT_STATES: ${MANDI_SNAPSHOT_STATES:-Uttar Pradesh,Bihar}
       APP_DEMO_DATA: "false"
       TZ: Asia/Kolkata
     expose:

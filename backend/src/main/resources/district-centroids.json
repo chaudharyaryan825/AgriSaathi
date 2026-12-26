@@ -1,5 +1,5 @@
 {
- "_source": "District HQ coordinates from GeoNames (geonames.org, CC BY 4.0) via the geonamescache package. Amethi, Ballia, Barabanki and Siddharthnagar are intentionally absent (not in that dataset) and fall back to online geocoding.",
+ "_source": "District HQ coordinates from GeoNames (geonames.org, CC BY 4.0) via the geonamescache package (Bihar: via Open-Meteo geocoding). Amethi, Ballia, Barabanki and Siddharthnagar are intentionally absent (not in that dataset) and fall back to online geocoding.",
  "entries": [
   {
    "state": "Uttar Pradesh",
@@ -552,6 +552,27 @@
    "lat": 25.3167,
    "lng": 83.0104,
    "hq": "Varanasi"
+  },
+  {
+   "state": "Bihar",
+   "district": "Darbhanga",
+   "lat": 26.1522,
+   "lng": 85.8971,
+   "hq": "Darbhanga"
+  },
+  {
+   "state": "Bihar",
+   "district": "Madhubani",
+   "lat": 26.3537,
+   "lng": 86.0717,
+   "hq": "Madhubani"
+  },
+  {
+   "state": "Bihar",
+   "district": "Samastipur",
+   "lat": 25.8622,
+   "lng": 85.7795,
+   "hq": "Samastipur"
   }
  ]
 }

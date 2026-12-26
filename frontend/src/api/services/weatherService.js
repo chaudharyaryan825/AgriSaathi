@@ -109,7 +109,7 @@ export async function searchLocations(query) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Location search is temporarily unavailable");
   const data = await response.json();
-  const northStates = ["Uttar Pradesh", "Haryana", "Punjab", "Rajasthan", "Delhi", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Jammu & Kashmir", "NCT of Delhi", "National Capital Territory of Delhi", "Chandigarh", "Ladakh"];
+  const northStates = ["Uttar Pradesh", "Bihar", "Haryana", "Punjab", "Rajasthan", "Delhi", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Jammu & Kashmir", "NCT of Delhi", "National Capital Territory of Delhi", "Chandigarh", "Ladakh"];
   const extra = findExtraPlaces(query).map((p) => ({ name: p.name, district: p.district, state: p.state, lat: p.lat, lng: p.lng, label: `${p.name}, ${p.state}` }));
   const fromApi = (data.results || []).filter(x => x.country_code === "IN" && northStates.includes(x.admin1))
     .map(x => ({ name: x.name, district: x.admin2 || x.name, state: x.admin1, lat: x.latitude, lng: x.longitude, label: [x.name, x.admin1].filter(Boolean).join(", ") }));

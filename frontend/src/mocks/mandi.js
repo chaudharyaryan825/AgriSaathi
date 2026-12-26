@@ -30,6 +30,12 @@ export const MANDI_BY_DISTRICT = {
   Karnal: [
     { mandiName: "Karnal Anaj Mandi", distanceKm: 6, tradedCrops: ["Wheat", "Potato", "Mustard"] },
   ],
+  // Distances from Lehara (Nehra) village, straight line.
+  Darbhanga: [
+    { mandiName: "Darbhanga", district: "Darbhanga", distanceKm: 21, tradedCrops: [] },
+    { mandiName: "Bahadurpur (Ekmi Ghat)", district: "Darbhanga", distanceKm: 21, tradedCrops: [] },
+    { mandiName: "Madhubani", district: "Madhubani", distanceKm: 23, tradedCrops: [] },
+  ],
   Indore: [
     { mandiName: "Indore Chhawni Mandi", distanceKm: 10, tradedCrops: ["Gram (Chana)", "Wheat", "Mustard"] },
   ],

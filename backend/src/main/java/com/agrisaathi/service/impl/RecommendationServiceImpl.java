@@ -92,6 +92,7 @@ public class RecommendationServiceImpl implements RecommendationService {
 
         String zone = switch (land.getState() == null ? "" : land.getState()) {
             case "Uttar Pradesh" -> "Upper Gangetic Plains";
+            case "Bihar" -> "Middle Gangetic Plains";
             case "Punjab", "Haryana" -> "Trans-Gangetic Plains";
             case "Rajasthan" -> "Thar / Arid Zone";
             case "Madhya Pradesh" -> "Central Plateau";

@@ -5,6 +5,8 @@
 export const EXTRA_PLACES = [
   // Open-Meteo only knows a different Duhai, in Barabanki district.
   { name: "Duhai", aliases: ["दुहाई"], state: "Uttar Pradesh", district: "Ghaziabad", tehsil: "Ghaziabad", lat: 28.7192, lng: 77.4731 },
+  // Known locally as Nehra; Open-Meteo lists it only under its census name, Lehara.
+  { name: "Lehara (Nehra)", aliases: ["Lehara", "Nehra", "Nehara", "लेहरा", "नेहरा"], state: "Bihar", district: "Darbhanga", tehsil: "Manigachhi", lat: 26.1515, lng: 86.1034 },
 ];
 
 /** Extra places whose name starts with the typed text; pass a state to limit the search to it. */
