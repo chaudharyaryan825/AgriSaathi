@@ -1,5 +1,6 @@
 import { apiClient, USE_MOCKS, mockDelay } from "../client";
 import { mockWeather, mockNotifications } from "../../mocks/weather";
+import { findExtraPlaces } from "../../data/extraPlaces";
 
 const WEATHER_CACHE_MS = 30 * 60 * 1000; // weather changes slowly; reuse a result for 30 minutes
 const cacheKey = (lat, lng) => `agrisaathi_weather_${Number(lat).toFixed(2)}_${Number(lng).toFixed(2)}`;
@@ -109,8 +110,10 @@ export async function searchLocations(query) {
   if (!response.ok) throw new Error("Location search is temporarily unavailable");
   const data = await response.json();
   const northStates = ["Uttar Pradesh", "Haryana", "Punjab", "Rajasthan", "Delhi", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Jammu & Kashmir", "NCT of Delhi", "National Capital Territory of Delhi", "Chandigarh", "Ladakh"];
-  return (data.results || []).filter(x => x.country_code === "IN" && northStates.includes(x.admin1))
+  const extra = findExtraPlaces(query).map((p) => ({ name: p.name, district: p.district, state: p.state, lat: p.lat, lng: p.lng, label: `${p.name}, ${p.state}` }));
+  const fromApi = (data.results || []).filter(x => x.country_code === "IN" && northStates.includes(x.admin1))
     .map(x => ({ name: x.name, district: x.admin2 || x.name, state: x.admin1, lat: x.latitude, lng: x.longitude, label: [x.name, x.admin1].filter(Boolean).join(", ") }));
+  return [...extra, ...fromApi];
 }
 export async function getNotifications(userId) {
   if (USE_MOCKS) return mockDelay(mockNotifications);

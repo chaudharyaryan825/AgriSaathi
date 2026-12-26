@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, MapPin, Loader2 } from "lucide-react";
 import { inputCls } from "./ui";
 import { useT } from "../i18n";
+import { findExtraPlaces } from "../data/extraPlaces";
 
 const ascii = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const fold = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\bdistrict\b/g, "").replace(/[^a-z]/g, "");
@@ -33,7 +34,8 @@ export default function PlaceSearch({ state, districts = NO_DISTRICTS, value, on
     if (!open || query.trim().length < 2) { setResults((r) => (r.length ? [] : r)); return; }
     timer.current = setTimeout(async () => {
       const mine = ++seq.current;
-      setBusy(true); setError("");
+      const extra = findExtraPlaces(query, anyState ? null : state).map((p) => ({ ...p, reportedDistrict: p.district }));
+      setBusy(true); setError(""); setResults(extra);
       try {
         const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
         url.search = new URLSearchParams({ name: query.trim(), count: "30", language: "en", format: "json", countryCode: "IN" });
@@ -42,7 +44,7 @@ export default function PlaceSearch({ state, districts = NO_DISTRICTS, value, on
         const data = await res.json();
         if (mine !== seq.current) return;
         const seen = new Set();
-        const found = (data.results || [])
+        const fromApi = (data.results || [])
           .filter((r) => anyState || fold(r.admin1) === fold(state))
           .map((r) => {
             const adminDistrict = r.admin2 || "";
@@ -52,11 +54,13 @@ export default function PlaceSearch({ state, districts = NO_DISTRICTS, value, on
               district: match, reportedDistrict: ascii(adminDistrict), tehsil: ascii(r.admin3),
             };
           })
+          .filter((r) => !extra.some((p) => p.name === r.name && p.state === r.state && fold(p.district) === fold(r.reportedDistrict)))
           .filter((r) => { const k = `${r.name}|${r.reportedDistrict}|${r.tehsil}`; if (seen.has(k)) return false; seen.add(k); return true; });
+        const found = [...extra, ...fromApi];
         setResults(found);
         if (!found.length) setError(`No place named "${query.trim()}" found${anyState ? "" : ` in ${state}`}. Check the spelling or pick your district below.`);
       } catch (e) {
-        if (mine === seq.current) setError(e.message || t("Place search failed"));
+        if (mine === seq.current && !extra.length) setError(e.message || t("Place search failed"));
       } finally {
         if (mine === seq.current) setBusy(false);
       }

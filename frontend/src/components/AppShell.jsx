@@ -60,7 +60,9 @@ export default function AppShell() {
           const district = user?.location?.district;
           let matches = place ? await searchLocations(place) : [];
           if (!matches.length && district && district !== place) matches = await searchLocations(district);
-          const best = matches.find((m) => m.state === user?.location?.state) || matches[0];
+          // Same village name can exist in two districts, so prefer the farmer's own district.
+          const best = matches.find((m) => m.state === user?.location?.state && m.district === district)
+            || matches.find((m) => m.state === user?.location?.state) || matches[0];
           if (best) { lat = best.lat; lng = best.lng; }
         }
         if (lat == null || lng == null) {
